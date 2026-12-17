@@ -1,0 +1,72 @@
+{
+  "name": "dsh-szg-compaction",
+  "version": "0.2.0",
+  "description": "One configurable context-compaction waterline across chat models, using DSH native compaction and keeping Codex summaries compatible. · 统一设置自动压缩水线：优先裁剪长工具输出，保留原生 /compact 与超窗恢复",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "skyyyyyk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skyyyyyk/dsh-szg-compaction.git"
+  },
+  "homepage": "https://github.com/skyyyyyk/dsh-szg-compaction#readme",
+  "bugs": {
+    "url": "https://github.com/skyyyyyk/dsh-szg-compaction/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "context-compaction",
+    "compaction",
+    "waterline",
+    "codex",
+    "cordis"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/pressure.test.mjs tests/client.cjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-compaction": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "policy.js",
+    "pressure.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: szg-compaction
+      name: 'dsh-szg-compaction'

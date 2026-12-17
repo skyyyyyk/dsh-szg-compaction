@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SZG context compaction",
+    "description": "Set one automatic compaction waterline across models, 50% by default. Keeps native /compact, overflow recovery, and your main model and reasoning effort."
+  }
+}
